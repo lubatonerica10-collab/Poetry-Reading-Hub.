@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hard Mode - Poetry Reading</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+.level {
+    margin-top: 10px;
+    color: #ccc;
+}
+
+/* Poem box */
+.poem-box {
+    border: 2px solid white;
+    padding: 30px;
+    margin: 40px auto;
+    max-width: 700px;
+    border-radius: 15px;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+/* Progress bar */
+.progress {
+    width: 80%;
+    margin: 20px auto;
+    height: 10px;
+    border: 1px solid white;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: white;
+    border-radius: 10px;
+}
+
+/* Word hover */
+span.word {
+    cursor: pointer;
+    margin: 5px;
+    display: inline-block;
+    position: relative;
+}
+
+span.word:hover {
+    color: black;
+    background: white;
+    border-radius: 5px;
+}
+
+/* Pronunciation popup */
+span.pronounce {
+    display: block;
+    font-size: 14px;
+    color: #0f0;
+    margin-top: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Hard Mode</h1>
+<p>Focus: Complexity & Meter</p>
+
+<div class="level" id="levelText">Level 1 of 15</div>
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="poem-box" id="poemBox"></div>
+
+<button onclick="prevLevel()">Previous</button>
+<button onclick="nextLevel()">Next Level</button>
+
+<script>
+// 15 Hard Poems (complex words, meter)
+const poems = [
+"Upon the crested waves, the moonlight dances with silver glee.",
+"Obscure the depths of night where shadows weave intricate tales.",
+"Ephemeral whispers haunt the corridors of forgotten dreams.",
+"Resonance of time unravels the silent echoes of eternity.",
+"A labyrinthine path winds through the overgrown hedgerows.",
+"Melancholy rains descend, weaving sorrow upon the lands.",
+"Wherever the winds meander, they carry stories untold.",
+"Celestial spheres align in harmonic symmetry above.",
+"Vigilant stars observe the clandestine murmurs of the earth.",
+"Intricate patterns of verse entwine the heart and mind.",
+"Tempestuous clouds muster fury upon the restless sea.",
+"Ruminations echo within chambers of the thoughtful soul.",
+"Perpetual twilight lingers in the shadowed valleys below.",
+"Cadence of footsteps upon cobblestones marks fleeting time.",
+"Labyrinths of thought converge within the poet’s mind."
+];
+
+// Sample pronunciation dictionary (add more as needed)
+const pronunciation = {
+"Upon": "əˈpɒn",
+"the": "thuh",
+"crested": "ˈkrɛstɪd",
+"waves,": "weɪvz",
+"moonlight": "ˈmuːnˌlaɪt",
+"dances": "ˈdænsɪz",
+"with": "wɪð",
+"silver": "ˈsɪlvər",
+"glee.": "ɡliː",
+"Obscure": "əbˈskjʊr",
+"depths": "dɛpθs",
+"of": "ʌv",
+"night": "naɪt",
+"where": "wɛr",
+"shadows": "ˈʃædoʊz",
+"weave": "wiːv",
+"intricate": "ˈɪntrɪkət",
+"tales.": "teɪlz"
+};
+
+// Current level
+let currentLevel = 0;
+
+// Show poem with clickable words
+function showLevel() {
+    let poem = poems[currentLevel];
+    let words = poem.split(" ");
+
+    let html = "";
+    words.forEach(word => {
+        let pron = pronunciation[word] || "-";
+        html += `<span class="word" onclick="showPron(this, '${pron}')">${word}</span> `;
+    });
+
+    document.getElementById("poemBox").innerHTML = html;
+
+    document.getElementById("levelText").innerText =
+        "Level " + (currentLevel + 1) + " of " + poems.length;
+
+    let progress = ((currentLevel + 1) / poems.length) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+}
+
+// Show pronunciation
+function showPron(element, pron) {
+    let old = element.querySelector(".pronounce");
+    if(old) old.remove();
+
+    let span = document.createElement("span");
+    span.className = "pronounce";
+    span.innerText = pron;
+    element.appendChild(span);
+}
+
+// Next / Previous
+function nextLevel() {
+    if(currentLevel < poems.length - 1){
+        currentLevel++;
+        showLevel();
+    } else {
+        alert("🎉 You finished Hard Mode!");
+        window.location.href = "two.html";
+    }
+}
+
+function prevLevel() {
+    if(currentLevel > 0){
+        currentLevel--;
+        showLevel();
+    }
+}
+
+// Load first
+showLevel();
+</script>
+
+</body>
+</html>

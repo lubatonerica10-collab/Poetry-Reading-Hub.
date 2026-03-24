@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medium Mode - Poetry Reading</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+.level {
+    margin-top: 10px;
+    color: #ccc;
+}
+
+/* Poem box */
+.poem-box {
+    border: 2px solid white;
+    padding: 30px;
+    margin: 40px auto;
+    max-width: 650px;
+    border-radius: 15px;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+/* Progress bar */
+.progress {
+    width: 80%;
+    margin: 20px auto;
+    height: 10px;
+    border: 1px solid white;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: white;
+    border-radius: 10px;
+}
+
+/* Word hover */
+span.word {
+    cursor: pointer;
+    margin: 5px;
+    display: inline-block;
+    position: relative;
+}
+
+span.word:hover {
+    color: black;
+    background: white;
+    border-radius: 5px;
+}
+
+/* Pronunciation popup */
+span.pronounce {
+    display: block;
+    font-size: 14px;
+    color: #0f0;
+    margin-top: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Medium Mode</h1>
+<p>Focus: Punctuation & Emotion</p>
+
+<div class="level" id="levelText">Level 1 of 15</div>
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="poem-box" id="poemBox"></div>
+
+<button onclick="prevLevel()">Previous</button>
+<button onclick="nextLevel()">Next Level</button>
+
+<script>
+// 15 Medium Poems (with punctuation & emotional emphasis)
+const poems = [
+"Listen! The morning breaks, and the sky awakens.",
+"Softly, the raindrops fall; they kiss the earth gently.",
+"Do you hear the wind? It whispers secrets through the trees.",
+"Ah! The rose blooms, spreading fragrance through the garden.",
+"Suddenly, a bird cries; piercing the calm of dawn.",
+"She sighs, and the river mirrors her melancholy.",
+"Why does the night fall so swiftly, leaving shadows behind?",
+"Feel the heartbeat of the forest; its rhythm guides your soul.",
+"Alas! The candle flickers, trembling in the silent room.",
+"Joy bursts forth, like fireworks across the evening sky!",
+"Tremble, for the storm approaches, dark clouds heavy with rain.",
+"Sing, O heart, for hope returns with each gentle breeze.",
+"Pause! The world waits, holding its breath in anticipation.",
+"Listen to the whispers of the old oak, stories untold.",
+"Rejoice! For every ending heralds a new beginning."
+];
+
+// Pronunciation dictionary (some sample words)
+const pronunciation = {
+"Listen!": "ˈlɪsən",
+"The": "thuh",
+"morning": "ˈmɔrnɪŋ",
+"breaks,": "breɪks",
+"and": "ænd",
+"sky": "skaɪ",
+"awakens.": "əˈweɪkənz",
+"Softly,": "ˈsɔftli",
+"raindrops": "ˈreɪnˌdrɑps",
+"fall;": "fɔːl",
+"they": "ðeɪ",
+"kiss": "kɪs",
+"earth": "ɜːrθ",
+"gently.": "ˈdʒɛntli",
+"Do": "duː",
+"you": "juː",
+"hear": "hɪər",
+"wind?": "wɪnd",
+"It": "ɪt",
+"whispers": "ˈwɪspərz",
+"secrets": "ˈsiːkrɪts",
+"through": "θruː",
+"trees.": "triːz",
+"Ah!": "ɑː",
+"rose": "roʊz",
+"blooms,": "bluːmz",
+"spreading": "ˈsprɛdɪŋ",
+"fragrance": "ˈfreɪɡrəns",
+"garden.": "ˈɡɑrdən",
+"Suddenly,": "ˈsʌdənli",
+"bird": "bɜːrd",
+"cries;": "kraɪz",
+"piercing": "ˈpɪrsɪŋ",
+"calm": "kɑːm",
+"dawn.": "dɔːn"
+};
+
+// Current level index
+let currentLevel = 0;
+
+// Show poem with clickable words
+function showLevel() {
+    let poem = poems[currentLevel];
+    let words = poem.split(" ");
+
+    let html = "";
+    words.forEach(word => {
+        let pron = pronunciation[word] || "-";
+        html += `<span class="word" onclick="showPron(this, '${pron}')">${word}</span> `;
+    });
+
+    document.getElementById("poemBox").innerHTML = html;
+
+    document.getElementById("levelText").innerText =
+        "Level " + (currentLevel + 1) + " of " + poems.length;
+
+    let progress = ((currentLevel + 1) / poems.length) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+}
+
+// Show pronunciation
+function showPron(element, pron) {
+    let old = element.querySelector(".pronounce");
+    if(old) old.remove();
+
+    let span = document.createElement("span");
+    span.className = "pronounce";
+    span.innerText = pron;
+    element.appendChild(span);
+}
+
+// Next / Previous
+function nextLevel() {
+    if(currentLevel < poems.length - 1){
+        currentLevel++;
+        showLevel();
+    } else {
+        alert("🎉 You finished Medium Mode!");
+        window.location.href = "two.html";
+    }
+}
+
+function prevLevel() {
+    if(currentLevel > 0){
+        currentLevel--;
+        showLevel();
+    }
+}
+
+// Load first
+showLevel();
+</script>
+
+</body>
+</html>

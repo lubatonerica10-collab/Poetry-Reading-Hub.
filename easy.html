@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Mode - Poetry Reading</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+.level {
+    margin-top: 10px;
+    color: #ccc;
+}
+
+/* Poem box */
+.poem-box {
+    border: 2px solid white;
+    padding: 30px;
+    margin: 40px auto;
+    max-width: 650px;
+    border-radius: 15px;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+/* Progress bar */
+.progress {
+    width: 80%;
+    margin: 20px auto;
+    height: 10px;
+    border: 1px solid white;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: white;
+    border-radius: 10px;
+}
+
+/* Word hover */
+span.word {
+    cursor: pointer;
+    margin: 5px;
+    display: inline-block;
+    position: relative;
+}
+
+span.word:hover {
+    color: black;
+    background: white;
+    border-radius: 5px;
+}
+
+/* Pronunciation popup */
+span.pronounce {
+    display: block;
+    font-size: 14px;
+    color: #0f0;
+    margin-top: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Easy Mode</h1>
+<p>Focus: Flow & Basic Rhythm</p>
+
+<div class="level" id="levelText">Level 1 of 15</div>
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="poem-box" id="poemBox"></div>
+
+<button onclick="prevLevel()">Previous</button>
+<button onclick="nextLevel()">Next Level</button>
+
+<script>
+// 15 Easy Poems
+const poems = [
+"The sun will rise, the night will fade, A gentle light the dawn has made.",
+"Soft winds whisper through the trees, Carrying calm upon the breeze.",
+"A quiet stream begins to flow, Where simple thoughts begin to grow.",
+"The sky is painted blue and wide, A peaceful world we step inside.",
+"Birds sing softly in the air, A melody beyond compare.",
+"Footsteps light upon the ground, In every step, a rhythm found.",
+"The morning dew on leaves so bright, Reflects the gentle early light.",
+"Calm and still, the moment stays, Wrapped in simple, quiet ways.",
+"A single leaf falls slow and free, Dancing with grace from tree to sea.",
+"The clouds drift by without a sound, Like thoughts that wander all around.",
+"A peaceful heart begins to grow, In steady rhythm, soft and slow.",
+"The breeze will hum a quiet tune, Beneath the silver of the moon.",
+"Each breath we take, both deep and light, Flows like waves in endless flight.",
+"The world moves on in gentle rhyme, Keeping pace with silent time.",
+"A simple line, a simple song, Where every word can flow along."
+];
+
+// Pronunciation dictionary (example)
+const pronunciation = {
+    "The": "thuh",
+    "sun": "sʌn",
+    "will": "wɪl",
+    "rise,": "raɪz",
+    "night": "naɪt",
+    "fade,": "feɪd",
+    "A": "ə",
+    "gentle": "ˈdʒɛntl",
+    "light": "laɪt",
+    "dawn": "dɔːn",
+    "has": "hæz",
+    "made.": "meɪd",
+    // add more as needed
+    "Soft": "sɔft",
+    "winds": "wɪndz",
+    "whisper": "ˈwɪspər",
+    "through": "θruː",
+    "trees,": "triːz",
+    "Carrying": "ˈkæriɪŋ",
+    "calm": "kɑːm",
+    "upon": "əˈpɒn",
+    "breeze.": "briːz"
+};
+
+let currentLevel = 0;
+
+// Show poem with clickable words
+function showLevel() {
+    let poem = poems[currentLevel];
+    let words = poem.split(" ");
+
+    let html = "";
+    words.forEach(word => {
+        let pron = pronunciation[word] || "-";
+        html += `<span class="word" onclick="showPron(this, '${pron}')">${word}</span> `;
+    });
+
+    document.getElementById("poemBox").innerHTML = html;
+
+    document.getElementById("levelText").innerText =
+        "Level " + (currentLevel + 1) + " of " + poems.length;
+
+    let progress = ((currentLevel + 1) / poems.length) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+}
+
+// Show pronunciation
+function showPron(element, pron) {
+    // remove old pronunciation
+    let old = element.querySelector(".pronounce");
+    if(old) old.remove();
+
+    // add new pronunciation
+    let span = document.createElement("span");
+    span.className = "pronounce";
+    span.innerText = pron;
+    element.appendChild(span);
+}
+
+// Next / Previous
+function nextLevel() {
+    if(currentLevel < poems.length - 1){
+        currentLevel++;
+        showLevel();
+    } else {
+        alert("🎉 You finished Easy Mode!");
+        window.location.href = "two.html";
+    }
+}
+
+function prevLevel() {
+    if(currentLevel > 0){
+        currentLevel--;
+        showLevel();
+    }
+}
+
+// Load first
+showLevel();
+
+</script>
+
+</body>
+</html>

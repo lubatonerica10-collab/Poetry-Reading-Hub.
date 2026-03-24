@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Difficulty</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 60px;
+    font-size: 50px;
+    letter-spacing: 3px;
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: normal;
+    color: #ccc;
+    margin-bottom: 40px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.card {
+    border: 2px solid white;
+    padding: 30px;
+    width: 250px;
+    border-radius: 15px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    background: white;
+    color: black;
+    transform: scale(1.1);
+}
+
+.card.selected {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+}
+
+.card h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.line {
+    width: 60px;
+    height: 2px;
+    background: white;
+    margin: 15px auto;
+}
+
+/* Start button */
+#startBtn {
+    margin-top: 40px;
+    padding: 12px 40px;
+    font-size: 18px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    display: none;
+    transition: 0.3s;
+}
+
+#startBtn:hover {
+    background: white;
+    color: black;
+}
+
+.footer {
+    margin-top: 50px;
+    font-size: 14px;
+    color: #aaa;
+    font-style: italic;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Choose Your Level</h1>
+<h2>Select your poetry challenge</h2>
+
+<div class="container">
+
+    <div class="card" onclick="selectLevel(this, 'easy')">
+        <h3>Easy</h3>
+        <div class="line"></div>
+        <p>FOCUS:<br>Flow & Basic Rhythm</p>
+    </div>
+
+    <div class="card" onclick="selectLevel(this, 'medium')">
+        <h3>Medium</h3>
+        <div class="line"></div>
+        <p>FOCUS:<br>Punctuation & Emotion</p>
+    </div>
+
+    <div class="card" onclick="selectLevel(this, 'hard')">
+        <h3>Hard</h3>
+        <div class="line"></div>
+        <p>FOCUS:<br>Complexity & Meter</p>
+    </div>
+
+</div>
+
+<button id="startBtn" onclick="startGame()">Start</button>
+
+<div class="footer">
+    "Choose your voice, shape your expression."
+</div>
+
+<script>
+let selectedLevel = "";
+
+// Select level
+function selectLevel(element, level) {
+    selectedLevel = level;
+
+    // Remove previous selection
+    let cards = document.querySelectorAll(".card");
+    cards.forEach(card => card.classList.remove("selected"));
+
+    // Highlight selected
+    element.classList.add("selected");
+
+    // Show start button
+    document.getElementById("startBtn").style.display = "inline-block";
+}
+
+// Start game
+function startGame() {
+    if(selectedLevel === "easy"){
+        window.location.href = "easy.html";
+    } else if(selectedLevel === "medium"){
+        window.location.href = "medium.html";
+    } else if(selectedLevel === "hard"){
+        window.location.href = "hard.html";
+    }
+}
+</script>
+
+</body>
+</html>
